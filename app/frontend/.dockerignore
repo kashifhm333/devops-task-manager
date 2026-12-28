@@ -1,0 +1,153 @@
+# ==========================================
+# Version Control & CI/CD
+# ==========================================
+.git
+.gitignore
+.gitattributes
+.github
+.gitlab-ci.yml
+.circleci
+.jenkins
+Jenkinsfile
+bitbucket-pipelines.yml
+azure-pipelines.yml
+
+# ==========================================
+# Secrets, Env & Certificates (CRITICAL)
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+secrets/
+credentials.json
+service-account*.json
+
+# ==========================================
+# Docker & Container Config
+# ==========================================
+Dockerfile*
+docker-compose*.yml
+docker-compose*.yaml
+compose*.yml
+compose*.yaml
+.dockerignore
+helm/
+k8s/
+kubernetes/
+terraform/
+*.tfstate*
+
+# ==========================================
+# Documentation & Metadata
+# ==========================================
+README*
+LICENSE*
+CHANGELOG*
+CONTRIBUTING*
+CODE_OF_CONDUCT*
+SECURITY*
+docs/
+*.md
+
+# ==========================================
+# Logs, Temp & Cache Files
+# ==========================================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp/
+temp/
+cache/
+.cache/
+
+# ==========================================
+# OS & IDE / Editor Files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# ==========================================
+# Tests & Coverage
+# ==========================================
+test/
+tests/
+__tests__/
+spec/
+cypress/
+playwright-report/
+coverage/
+.coverage
+htmlcov/
+*.lcov
+jest.config.*
+vitest.config.*
+pytest.ini
+.pytest_cache/
+.tox/
+
+# ==========================================
+# Node.js / Frontend
+# ==========================================
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.output/
+.svelte-kit/
+.turbo/
+.eslintcache
+.eslintrc*
+.prettierrc*
+
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# Java / Kotlin / Gradle / Maven
+# ==========================================
+target/
+.gradle/
+*.class
+*.war
+*.ear
+# Keep *.jar if you copy a pre-built jar in your Dockerfile
+
+# ==========================================
+# Go / Rust / C# / .NET / PHP
+# ==========================================
+vendor/
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+composer.phar
