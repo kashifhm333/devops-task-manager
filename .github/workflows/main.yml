@@ -22,3 +22,28 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
 
+  lint:
+    name: Linting
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        component: [app/frontend, app/backend]
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup Nodejs
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "26"
+          cache: "npm"
+          cache-dependency-path: "${{ matrix.component }}/package-lock.json"
+
+      - name: Install Dependencies
+        working-directory: ${{ matrix.component }}
+        run: npm ci
+
+      - name: Run Eslint
+        working-directory: ${{ matrix.component }}
+        run: npm run lint
+      
+          
