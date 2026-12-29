@@ -1,0 +1,54 @@
+version: 2
+
+updates:
+
+  
+  # Backend - Node.js / Express
+  
+  - package-ecosystem: "npm"
+    directory: "/app/backend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      backend-dependencies:
+        patterns:
+          - "*"
+
+  # Frontend - React / Vite
+  - package-ecosystem: "npm"
+    directory: "/app/frontend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      frontend-dependencies:
+        patterns:
+          - "*"
+
+  
+  # Terraform - EKS
+  
+  - package-ecosystem: "terraform"
+    directory: "/terraform/eks"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+
+  
+  # Terraform - VPC
+  
+  - package-ecosystem: "terraform"
+    directory: "/terraform/vpc"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+
+  
+  # GitHub Actions
+  
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
