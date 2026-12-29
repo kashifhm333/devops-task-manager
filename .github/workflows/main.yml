@@ -74,7 +74,13 @@ jobs:
       packages: write
     strategy:
       matrix:
-        component: [app/frontend, app/backend]
+        include:
+          - service: backend
+            context: app/backend
+            image: devops-task-manager-backend
+          - service: frontend
+            context: app/frontend
+            image: devops-task-manager-frontend
     steps:
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -86,3 +92,14 @@ jobs:
         with:
           username: ${{secrets.DOCKERHUB_USERNAME}}
           password:  ${{ secrets.DOCKERHUB_TOKEN }}
+          
+      - name: build and push
+        uses: docker/build-push-action@v7.4.0
+        with:
+          context: ${{matrix.context}}
+          file: ${{ matrix.context }}/Dockerfile
+          push: true
+          tags: |
+            ${{ matrix.image }}:latest
+            ${{ matrix.image }}:${{ github.sha }}
+          
