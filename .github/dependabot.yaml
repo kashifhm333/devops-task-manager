@@ -44,14 +44,6 @@ updates:
       interval: "weekly"
       day: "monday"
 
-  # Terraform - Security Groups
- 
-  - package-ecosystem: "terraform"
-    directory: "/terraform/security groups"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-
   
   # GitHub Actions
   
