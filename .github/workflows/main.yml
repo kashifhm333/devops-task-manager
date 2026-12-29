@@ -45,5 +45,30 @@ jobs:
       - name: Run Eslint
         working-directory: ${{ matrix.component }}
         run: npm run lint
-      
-          
+  sca:
+    name: SCA
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        component: [app/backend, app/frontend]
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Nodejs
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "26"
+          cache: "npm"
+          cache-dependency-path: "${{ matrix.component }}/package-lock.json"
+      - name: install dependencies
+        working-directory: ${{ matrix.component }}
+        run: npm audit --audit-level=high || true
+  build:
+    name: Build and push
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        component: [app/frontend, app/backend]
+        
+     
