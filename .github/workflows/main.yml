@@ -63,6 +63,10 @@ jobs:
           cache-dependency-path: "${{ matrix.component }}/package-lock.json"
       - name: install dependencies
         working-directory: ${{ matrix.component }}
+        run: npm ci
+
+      - name: Audit
+        working-directory: ${{ matrix.component }}
         run: npm audit --audit-level=high || true
         
   build:
