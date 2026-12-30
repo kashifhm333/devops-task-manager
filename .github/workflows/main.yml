@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - testing
 
 permissions:
   contents: read
@@ -72,6 +73,7 @@ jobs:
   build:
     name: Build and push
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
     needs: [gitleaks, lint, sca]
     permissions:
       contents: read
