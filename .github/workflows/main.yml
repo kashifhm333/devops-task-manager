@@ -71,7 +71,6 @@ jobs:
     needs: [gitleaks, lint, sca]
     permissions:
       contents: read
-      packages: write
     strategy:
       matrix:
         include:
