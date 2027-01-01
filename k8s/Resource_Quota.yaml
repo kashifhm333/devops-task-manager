@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: prod-quota
+  namespace: prod
+spec:
+  hard:
+    requests.cpu: "1500m"
+    requests.memory: 2560Mi
+    limits.cpu: "2"
+    limits.memory: 3Gi
+    pods: "20"
