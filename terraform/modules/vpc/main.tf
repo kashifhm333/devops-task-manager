@@ -45,7 +45,7 @@ resource "aws_route_table" "rt_public" {
     }
 
     tags = {
-      Name = "${cluster_name}-rt"
+      Name = "${var.cluster_name}-rt"
       Enviroment = var.enviroment
     }
 }
