@@ -15,7 +15,7 @@ resource "aws_internet_gateway" "igw" {
     vpc_id = aws_vpc.main.id
 
     tags = {
-    Name = "${cluster_name}-igw"
+    Name = "${var.cluster_name}-igw"
     Enviroment = var.enviroment
     }
 
@@ -45,7 +45,7 @@ resource "aws_route_table" "rt_public" {
     }
 
     tags = {
-      Name = "${cluster_name}-rt"
+      Name = "${var.cluster_name}-rt"
       Enviroment = var.enviroment
     }
 }
