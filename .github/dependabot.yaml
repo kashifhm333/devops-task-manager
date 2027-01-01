@@ -30,7 +30,7 @@ updates:
   # Terraform - EKS
   
   - package-ecosystem: "terraform"
-    directory: "/terraform/eks"
+    directory: "/terraform/modules/eks"
     schedule:
       interval: "weekly"
       day: "monday"
@@ -39,7 +39,7 @@ updates:
   # Terraform - VPC
   
   - package-ecosystem: "terraform"
-    directory: "/terraform/vpc"
+    directory: "/terraform/modules/vpc"
     schedule:
       interval: "weekly"
       day: "monday"
