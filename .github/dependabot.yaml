@@ -44,6 +44,12 @@ updates:
       interval: "weekly"
       day: "monday"
 
+# Kubernetes Manifests (Docker image tags)
+  - package-ecosystem: "docker"
+    directory: "/k8s"
+    schedule:
+      interval: "weekly"
+      day: "monday"
   
   # GitHub Actions
   
