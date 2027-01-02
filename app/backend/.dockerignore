@@ -12,6 +12,20 @@ Jenkinsfile
 bitbucket-pipelines.yml
 azure-pipelines.yml
 
+
+node_modules
+.git
+.github
+.env
+.env.*
+npm-debug.log
+Dockerfile
+docker-compose.yml
+README.md
+coverage
+.nyc_output
+
+
 # ==========================================
 # Secrets, Env & Certificates (CRITICAL)
 # ==========================================
