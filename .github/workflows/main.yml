@@ -69,12 +69,33 @@ jobs:
       - name: Audit
         working-directory: ${{ matrix.component }}
         run: npm audit --audit-level=high || true
-        
+  
+  checkov:
+    name: Checkov IaC Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7.0.1
+      
+      - name: Run checkov on Terraform
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: terraform
+          framework: terraform
+          soft_fail: true
+      - name: Run checkov on kubernetes
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: k8s
+          framework: kubernetes
+          soft_fail: true
+
+
   build:
     name: Build and push
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
-    needs: [gitleaks, lint, sca]
+    needs: [gitleaks, lint, sca, checkov]
     permissions:
       contents: read
     strategy:
@@ -107,4 +128,75 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.image }}:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.image }}:${{ github.sha }}
-          
+
+  # terraform:
+  #   name: Provision AWS & EKS (Terraform)
+  #   runs-on: ubuntu-latest
+  #   if: github.ref == 'refs/heads/main'
+  #   needs: [gitleaks, checkov]
+  #   permissions:
+  #     id-token: write
+  #     contents: read
+  #   steps:
+  #     - name: checkout
+  #       uses: actions/checkout@v7.0.1
+
+  #     - name: Configure AWS credentials via OIDC
+  #       uses: aws-actions/configure-aws-credentials@v6.3.3
+  #       with:
+  #         role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+  #         aws-region: ${{ vars.AWS_REGION }}
+
+  #     - name: Setup Terraform
+  #       uses: hashicorp/setup-terraform@v3
+
+  #     - name: Terraform Init & Apply
+  #       working-directory: terraform
+  #       run: |
+  #         terraform init
+  #         terraform apply -auto-approve
+
+  deploy:
+    name: Deploy to EKS (ESO)
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    needs: [build]
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Update kubeconfig for EKS
+        run: |
+          aws eks update-kubeconfig \
+            --region ${{ vars.AWS_REGION }} \
+            --name ${{ vars.EKS_CLUSTER_NAME }}
+
+      - name: Install External Secrets Operator (Helm)
+        run: |
+          helm repo add external-secrets https://charts.external-secrets.io
+          helm repo update
+          helm upgrade --install external-secrets external-secrets/external-secrets \
+            --namespace external-secrets \
+            --create-namespace \
+            --set installCRDs=true \
+            --wait
+
+      - name: Deploy manifests
+        run: |
+          # 1. Create prod namespace first
+          kubectl apply -f k8s/namespace.yaml
+
+          # 2. Apply all manifests (including secret-store.yaml & external-secret.yaml)
+          kubectl apply -f k8s/
+
+          # 3. Restart backend to load updated config/secrets
+          kubectl rollout restart deployment/backend -n prod
